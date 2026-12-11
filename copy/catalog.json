@@ -1,0 +1,55 @@
+{
+  "common.next": { "en": "Next >", "sv": "Nästa >" },
+  "common.back": { "en": "< Back", "sv": "< Tillbaka" },
+  "common.cancel": { "en": "Cancel", "sv": "Avbryt" },
+  "common.change": { "en": "Change...", "sv": "Ändra..." },
+  "common.retry": { "en": "Retry", "sv": "Försök igen" },
+
+  "j100.account.title": { "en": "Create your account", "sv": "Skapa ditt konto" },
+  "j100.account.description": {
+    "en": "Welcome to the Account Setup Wizard. It takes about two minutes. Click Next to continue.",
+    "sv": "Välkommen till guiden för kontoinställning. Det tar ungefär två minuter. Klicka på Nästa för att fortsätta."
+  },
+  "j100.account.name": { "en": "Full name", "sv": "Fullständigt namn" },
+  "j100.account.email": { "en": "Email address", "sv": "E-postadress" },
+  "j100.account.email-hint": { "en": "We'll send your welcome letter here.", "sv": "Hit skickar vi ditt välkomstbrev." },
+
+  "j100.contact.title": { "en": "Contact details", "sv": "Kontaktuppgifter" },
+  "j100.contact.description": {
+    "en": "Where can we reach you? We only use this for your account.",
+    "sv": "Hur når vi dig? Vi använder uppgifterna bara för ditt konto."
+  },
+  "j100.contact.phone": { "en": "Phone number", "sv": "Telefonnummer" },
+  "j100.contact.phone-hint": { "en": "Include the country code, such as +46 70 123 45 67.", "sv": "Ta med landsnumret, till exempel +46 70 123 45 67." },
+  "j100.contact.street": { "en": "Street address", "sv": "Gatuadress" },
+  "j100.contact.postcode": { "en": "Postcode", "sv": "Postnummer" },
+  "j100.contact.city": { "en": "City", "sv": "Ort" },
+  "j100.contact.country": { "en": "Country", "sv": "Land" },
+
+  "j100.review.title": { "en": "Ready to create your account", "sv": "Klart att skapa ditt konto" },
+  "j100.review.description": {
+    "en": "Check your details. Click Create account to finish, or Back to change something.",
+    "sv": "Kontrollera dina uppgifter. Klicka på Skapa konto för att bli klar, eller Tillbaka för att ändra något."
+  },
+  "j100.review.account": { "en": "Account", "sv": "Konto" },
+  "j100.review.contact": { "en": "Contact details", "sv": "Kontaktuppgifter" },
+  "j100.review.create": { "en": "Create account", "sv": "Skapa konto" },
+
+  "j100.failed.title": { "en": "Account setup error", "sv": "Fel vid kontoinställning" },
+  "j100.failed.message": {
+    "en": "We could not create your account. Your details are saved, so you can try again.",
+    "sv": "Vi kunde inte skapa ditt konto. Dina uppgifter är sparade, så du kan försöka igen."
+  },
+
+  "j100.welcome.title": { "en": "Setup complete", "sv": "Inställningen är klar" },
+  "j100.welcome.message": {
+    "en": "Welcome aboard, {name}! Your member number is {member}. A welcome letter is on its way to {email}.",
+    "sv": "Välkommen ombord, {name}! Ditt medlemsnummer är {member}. Ett välkomstbrev är på väg till {email}."
+  },
+
+  "j100.cancelled.title": { "en": "Setup cancelled", "sv": "Inställningen avbröts" },
+  "j100.cancelled.message": {
+    "en": "No account was created. Come back any time.",
+    "sv": "Inget konto skapades. Välkommen tillbaka när du vill."
+  }
+}

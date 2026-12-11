@@ -1,0 +1,4 @@
+node_modules/
+.postgres/
+design-system/dist/
+data/

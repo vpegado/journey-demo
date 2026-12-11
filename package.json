@@ -1,0 +1,29 @@
+{
+  "name": "journey-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Account signup with contact details, on the Journey Atlas Node engine and web renderer, with a 90s retro design system",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "db": "scripts/postgres.sh start",
+    "db:stop": "scripts/postgres.sh stop",
+    "build": "node scripts/build.ts",
+    "start": "npm run build && node src/main.ts",
+    "validate": "node src/main.ts --validate",
+    "typecheck": "tsc -p .",
+    "test": "npm run build && node --test --test-concurrency=1"
+  },
+  "dependencies": {
+    "@journey-atlas/engine": "https://github.com/vpegado/journey-atlas/releases/download/v0.3.0/journey-atlas-engine-node-0.3.0.tgz",
+    "@journey-atlas/web-renderer": "https://github.com/vpegado/journey-atlas/releases/download/v0.3.0/journey-atlas-web-renderer-0.3.0.tgz"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "esbuild": "^0.28.2",
+    "lit": "^3.3.3",
+    "typescript": "^7.0.2"
+  }
+}

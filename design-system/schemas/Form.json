@@ -1,0 +1,15 @@
+{
+  "component": "Form",
+  "version": "1.0.0",
+  "description": "A wizard window that collects input: a title bar, a progress meter, fields, and Back, Next and Cancel buttons.",
+  "props": {
+    "title": { "type": "text", "required": true },
+    "description": { "type": "text" },
+    "step": { "type": "number", "description": "This step's number in the wizard, from 1." },
+    "steps": { "type": "number", "description": "How many steps the wizard has." },
+    "submit": { "component": "Button", "required": true },
+    "back": { "component": "Button", "description": "Goes to the previous step. The form does not check or send its fields." },
+    "cancel": { "component": "Button", "description": "Leaves the wizard. The form does not check or send its fields." }
+  },
+  "children": { "allowed": ["TextField", "Notice"], "min": 1 }
+}

@@ -1,0 +1,10 @@
+{
+  "component": "Button",
+  "version": "1.0.0",
+  "description": "A bevelled push button that triggers one journey action. Its label says what happens, such as Next.",
+  "props": {
+    "label": { "type": "text", "required": true },
+    "action": { "type": "action", "required": true },
+    "variant": { "type": "string", "enum": ["primary", "secondary", "danger"], "description": "primary gets the thick default-button border." }
+  }
+}

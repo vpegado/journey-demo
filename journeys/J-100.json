@@ -1,0 +1,171 @@
+{
+  "id": "J-100",
+  "name": "Account signup",
+  "version": 2,
+  "tier": "core",
+  "lifecycle": "operate",
+  "persona": "new member",
+  "goal": "Sign up for an account and leave contact details",
+  "channels": ["web"],
+  "locales": ["en", "sv"],
+
+  "health": {
+    "effectiveness": { "metric": "success_rate", "green": 0.7, "amber": 0.5 },
+    "efficiency": { "metric": "median_minutes_to_final", "green": 5, "amber": 10 },
+    "satisfaction": { "metric": "task_csat", "green": 4.2, "amber": 3.8 },
+    "coverage": { "metric": "transitions_tested", "green": 1.0, "amber": 0.8 },
+    "inclusion": { "metric": "max_completion_gap_between_groups", "green": 0.05, "amber": 0.1 }
+  },
+
+  "context": {
+    "account": { "description": "name, email; id and createdAt once created" },
+    "contact": { "description": "phone, street, postcode, city, country" }
+  },
+
+  "stages": [
+    { "id": "sign-up", "states": ["account-details", "contact-details"] },
+    { "id": "confirm", "states": ["review", "create-failed"] },
+    { "id": "done", "states": ["welcome", "cancelled", "abandoned"] }
+  ],
+
+  "machine": {
+    "initial": "account-details",
+    "anyState": { "timeout": { "after": "P7D", "target": "abandoned" } },
+    "guards": {
+      "accountIsValid": "The account has a name and a valid email address",
+      "contactIsValid": "The phone number has 7 to 15 digits, and the address has a street, postcode, city and country"
+    },
+    "states": {
+      "account-details": {
+        "view": {
+          "component": "Form@1",
+          "props": {
+            "title": { "key": "j100.account.title" },
+            "description": { "key": "j100.account.description" },
+            "step": 1,
+            "steps": 3,
+            "submit": { "component": "Button", "props": { "label": { "key": "common.next" }, "action": "next", "variant": "primary" } },
+            "cancel": { "component": "Button", "props": { "label": { "key": "common.cancel" }, "action": "cancel" } }
+          },
+          "children": [
+            { "component": "TextField@1", "props": { "bind": "account.name", "label": { "key": "j100.account.name" }, "required": true, "autocomplete": "name" } },
+            { "component": "TextField@1", "props": { "bind": "account.email", "label": { "key": "j100.account.email" }, "hint": { "key": "j100.account.email-hint" }, "required": true, "inputType": "email", "autocomplete": "email" } }
+          ]
+        },
+        "on": {
+          "next": { "target": "contact-details", "guard": "accountIsValid" },
+          "cancel": { "target": "cancelled", "checkRequired": false }
+        }
+      },
+      "contact-details": {
+        "view": {
+          "component": "Form@1",
+          "props": {
+            "title": { "key": "j100.contact.title" },
+            "description": { "key": "j100.contact.description" },
+            "step": 2,
+            "steps": 3,
+            "submit": { "component": "Button", "props": { "label": { "key": "common.next" }, "action": "next", "variant": "primary" } },
+            "back": { "component": "Button", "props": { "label": { "key": "common.back" }, "action": "back" } },
+            "cancel": { "component": "Button", "props": { "label": { "key": "common.cancel" }, "action": "cancel" } }
+          },
+          "children": [
+            { "component": "TextField@1", "props": { "bind": "contact.phone", "label": { "key": "j100.contact.phone" }, "hint": { "key": "j100.contact.phone-hint" }, "required": true, "inputType": "tel", "autocomplete": "tel" } },
+            { "component": "TextField@1", "props": { "bind": "contact.street", "label": { "key": "j100.contact.street" }, "required": true, "autocomplete": "street-address" } },
+            { "component": "TextField@1", "props": { "bind": "contact.postcode", "label": { "key": "j100.contact.postcode" }, "required": true, "autocomplete": "postal-code", "size": "short" } },
+            { "component": "TextField@1", "props": { "bind": "contact.city", "label": { "key": "j100.contact.city" }, "required": true, "autocomplete": "address-level2" } },
+            { "component": "TextField@1", "props": { "bind": "contact.country", "label": { "key": "j100.contact.country" }, "required": true, "autocomplete": "country-name" } }
+          ]
+        },
+        "on": {
+          "next": { "target": "review", "guard": "contactIsValid" },
+          "back": { "target": "account-details", "checkRequired": false },
+          "cancel": { "target": "cancelled", "checkRequired": false }
+        }
+      },
+      "review": {
+        "view": {
+          "component": "ReviewAndConfirm@1",
+          "props": {
+            "title": { "key": "j100.review.title" },
+            "description": { "key": "j100.review.description" },
+            "step": 3,
+            "steps": 3,
+            "primaryAction": { "component": "Button", "props": { "label": { "key": "j100.review.create" }, "action": "create", "variant": "primary" } },
+            "back": { "component": "Button", "props": { "label": { "key": "common.back" }, "action": "back" } }
+          },
+          "children": [
+            {
+              "component": "SummaryList@1",
+              "props": {
+                "title": { "key": "j100.review.account" },
+                "action": { "component": "Button", "props": { "label": { "key": "common.change" }, "action": "edit-account" } }
+              },
+              "children": [
+                { "component": "SummaryItem@1", "props": { "label": { "key": "j100.account.name" }, "value": "account.name" } },
+                { "component": "SummaryItem@1", "props": { "label": { "key": "j100.account.email" }, "value": "account.email" } }
+              ]
+            },
+            {
+              "component": "SummaryList@1",
+              "props": {
+                "title": { "key": "j100.review.contact" },
+                "action": { "component": "Button", "props": { "label": { "key": "common.change" }, "action": "edit-contact" } }
+              },
+              "children": [
+                { "component": "SummaryItem@1", "props": { "label": { "key": "j100.contact.phone" }, "value": "contact.phone" } },
+                { "component": "SummaryItem@1", "props": { "label": { "key": "j100.contact.street" }, "value": "contact.street" } },
+                { "component": "SummaryItem@1", "props": { "label": { "key": "j100.contact.postcode" }, "value": "contact.postcode" } },
+                { "component": "SummaryItem@1", "props": { "label": { "key": "j100.contact.city" }, "value": "contact.city" } },
+                { "component": "SummaryItem@1", "props": { "label": { "key": "j100.contact.country" }, "value": "contact.country" } }
+              ]
+            }
+          ]
+        },
+        "on": {
+          "create": { "target": "welcome", "invoke": "accounts.create", "onError": "create-failed" },
+          "back": "contact-details",
+          "edit-account": "account-details",
+          "edit-contact": "contact-details"
+        }
+      },
+      "create-failed": {
+        "view": {
+          "component": "Notice@1",
+          "props": {
+            "tone": "critical",
+            "title": { "key": "j100.failed.title" },
+            "message": { "key": "j100.failed.message" },
+            "action": { "component": "Button", "props": { "label": { "key": "common.retry" }, "action": "retry", "variant": "primary" } }
+          }
+        },
+        "on": { "retry": "review" }
+      },
+      "welcome": {
+        "type": "final",
+        "outcome": "success",
+        "view": {
+          "component": "Confirmation@1",
+          "props": {
+            "title": { "key": "j100.welcome.title" },
+            "message": { "key": "j100.welcome.message", "args": { "name": "account.name", "member": "account.id", "email": "account.email" } }
+          }
+        }
+      },
+      "cancelled": {
+        "type": "final",
+        "outcome": "abandoned",
+        "view": {
+          "component": "Notice@1",
+          "props": { "tone": "info", "title": { "key": "j100.cancelled.title" }, "message": { "key": "j100.cancelled.message" } }
+        }
+      },
+      "abandoned": { "type": "final", "outcome": "abandoned" }
+    }
+  },
+
+  "history": [
+    { "version": 2, "date": "2026-12-11", "author": "demo", "reason": "Fields are required again; Back and Cancel skip the check through checkRequired, from Journey Atlas 0.3.0" },
+    { "version": 1, "date": "2026-12-11", "author": "demo", "reason": "First version: account, contact details, review" }
+  ]
+}

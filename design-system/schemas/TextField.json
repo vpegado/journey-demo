@@ -1,0 +1,44 @@
+{
+  "component": "TextField",
+  "version": "1.0.0",
+  "description": "A sunken single-line text box, such as a name, an email address or a phone number.",
+  "input": {
+    "type": "string"
+  },
+  "props": {
+    "bind": {
+      "type": "string",
+      "required": true
+    },
+    "label": {
+      "type": "text",
+      "required": true
+    },
+    "hint": {
+      "type": "text"
+    },
+    "required": {
+      "type": "boolean"
+    },
+    "inputType": {
+      "type": "string",
+      "enum": [
+        "text",
+        "email",
+        "tel"
+      ]
+    },
+    "autocomplete": {
+      "type": "string",
+      "description": "The HTML autocomplete token, such as name, email, tel or postal-code."
+    },
+    "size": {
+      "type": "string",
+      "enum": [
+        "short",
+        "long"
+      ],
+      "description": "short for postcodes and the like. Defaults to long."
+    }
+  }
+}

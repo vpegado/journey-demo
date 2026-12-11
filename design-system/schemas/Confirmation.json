@@ -1,0 +1,10 @@
+{
+  "component": "Confirmation",
+  "version": "1.0.0",
+  "description": "The last window of a wizard that succeeded: a celebration, a message and an optional next step.",
+  "props": {
+    "title": { "type": "text" },
+    "message": { "type": "text", "required": true },
+    "action": { "component": "Button" }
+  }
+}

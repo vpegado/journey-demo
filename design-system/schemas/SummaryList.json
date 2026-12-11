@@ -1,0 +1,10 @@
+{
+  "component": "SummaryList",
+  "version": "1.0.0",
+  "description": "A group box of label and value pairs, with an optional title and a button to change them.",
+  "props": {
+    "title": { "type": "text" },
+    "action": { "component": "Button", "description": "Leads to the step where these values are entered." }
+  },
+  "children": { "allowed": ["SummaryItem"], "min": 1 }
+}

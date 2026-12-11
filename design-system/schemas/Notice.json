@@ -1,0 +1,11 @@
+{
+  "component": "Notice",
+  "version": "1.0.0",
+  "description": "A message box with an icon for its tone, inline or as a whole step, with an optional action.",
+  "props": {
+    "tone": { "type": "string", "enum": ["info", "success", "warning", "critical"], "required": true },
+    "title": { "type": "text" },
+    "message": { "type": "text", "required": true },
+    "action": { "component": "Button" }
+  }
+}

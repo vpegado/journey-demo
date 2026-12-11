@@ -1,0 +1,14 @@
+{
+  "component": "ReviewAndConfirm",
+  "version": "1.0.0",
+  "description": "A wizard window where the user checks a summary before committing, with Back and a way to change each group.",
+  "props": {
+    "title": { "type": "text", "required": true },
+    "description": { "type": "text" },
+    "step": { "type": "number" },
+    "steps": { "type": "number" },
+    "primaryAction": { "component": "Button", "required": true },
+    "back": { "component": "Button" }
+  },
+  "children": { "allowed": ["SummaryList", "Notice"], "min": 1 }
+}

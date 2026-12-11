@@ -1,0 +1,149 @@
+/* Rad 98: tokens, the desktop the windows sit on, and the web renderer's page (--atlas-*) from
+   the same tokens. The elements read the --rad-* properties; their fallbacks are these values. */
+:root {
+  --rad-desktop: #008080;
+  --rad-face: #c0c0c0;
+  --rad-face-light: #dfdfdf;
+  --rad-highlight: #ffffff;
+  --rad-shadow: #808080;
+  --rad-shadow-dark: #0a0a0a;
+  --rad-field: #ffffff;
+  --rad-text: #000000;
+  --rad-text-muted: #404040;
+  --rad-title: #000080;
+  --rad-title-end: #1084d0;
+  --rad-title-text: #ffffff;
+  --rad-selection: #000080;
+  --rad-critical: #a00000;
+  --rad-tooltip: #ffffe1;
+  --rad-sparkle: #ff00ff;
+  --rad-font: Tahoma, Verdana, 'Segoe UI', 'DejaVu Sans', sans-serif;
+  --rad-font-size: 0.9375rem;
+  --rad-window-width: 42rem;
+
+  --atlas-color-background: var(--rad-desktop);
+  --atlas-color-text: var(--rad-text);
+  --atlas-color-text-muted: var(--rad-text-muted);
+  --atlas-color-surface: var(--rad-face);
+  --atlas-color-border: var(--rad-shadow-dark);
+  --atlas-color-accent: var(--rad-face);
+  --atlas-color-accent-hover: var(--rad-face-light);
+  --atlas-color-on-accent: var(--rad-text);
+  --atlas-color-focus: var(--rad-text);
+  --atlas-font-family-sans: var(--rad-font);
+  --atlas-font-family-mono: 'Courier New', Courier, monospace;
+  --atlas-content-width: var(--rad-window-width);
+  --atlas-radius-lg: 0;
+  --atlas-radius-md: 0;
+  --atlas-focus-width: 1px;
+}
+
+html {
+  font-size: 100%;
+  min-height: 100%;
+  background-color: var(--rad-desktop);
+  /* A faint dither, as on a 256-colour screen. */
+  background-image: radial-gradient(rgb(0 0 0 / 0.07) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+body {
+  font-family: var(--rad-font);
+  font-size: var(--rad-font-size);
+  padding-bottom: 3.5rem;
+}
+
+html body main {
+  padding-top: 2.5rem;
+}
+
+/* Elements show nothing until they are defined, so the page does not flash unstyled text. */
+:not(:defined) {
+  visibility: hidden;
+}
+
+::selection {
+  background: var(--rad-selection);
+  color: #fff;
+}
+
+/* The journey list, which the renderer draws as plain HTML, as a window with a title bar. */
+main:has(> .journeys) {
+  padding: 3px;
+  margin-top: 2.5rem;
+  background: var(--rad-face);
+  box-shadow:
+    inset -1px -1px var(--rad-shadow-dark),
+    inset 1px 1px var(--rad-highlight),
+    inset -2px -2px var(--rad-shadow),
+    inset 2px 2px var(--rad-face-light);
+}
+main:has(> .journeys) > h1 {
+  margin: 0;
+  padding: 0.25rem 0.5rem;
+  font-size: 1rem;
+  color: var(--rad-title-text);
+  background: linear-gradient(90deg, var(--rad-title), var(--rad-title-end));
+}
+main:has(> .journeys) > h1::before {
+  content: '📁 ';
+}
+main:has(> .journeys) > .journeys {
+  margin: 0.75rem;
+  gap: 0.5rem;
+}
+.journeys form {
+  background: var(--rad-field);
+  box-shadow:
+    inset -1px -1px var(--rad-highlight),
+    inset 1px 1px var(--rad-shadow),
+    inset -2px -2px var(--rad-face-light),
+    inset 2px 2px var(--rad-shadow-dark);
+  border: 0;
+}
+html body .journeys button {
+  min-height: 2rem;
+  min-width: 6.5rem;
+  background: var(--rad-face);
+  color: var(--rad-text);
+  font-weight: bold;
+  outline: 1px solid var(--rad-shadow-dark);
+  box-shadow:
+    inset -1px -1px var(--rad-shadow-dark),
+    inset 1px 1px var(--rad-highlight),
+    inset -2px -2px var(--rad-shadow),
+    inset 2px 2px var(--rad-face-light);
+}
+html body .journeys button:hover {
+  background: var(--rad-face);
+}
+html body .journeys button:active {
+  box-shadow:
+    inset -1px -1px var(--rad-highlight),
+    inset 1px 1px var(--rad-shadow-dark),
+    inset -2px -2px var(--rad-face-light),
+    inset 2px 2px var(--rad-shadow);
+}
+html body .journeys button:focus-visible {
+  outline: 1px dotted var(--rad-text);
+  outline-offset: -5px;
+}
+
+/* The renderer's notices without the design system, such as on its error pages. */
+.atlas-notice {
+  background: var(--rad-tooltip);
+  border: 1px solid var(--rad-shadow-dark);
+}
+
+/* Under construction, as every site was. */
+main:has(> .journeys)::after {
+  content: '🚧 This site is best viewed at 800×600 in 256 colours 🚧';
+  display: block;
+  margin: 0 0.75rem 0.75rem;
+  font-size: 0.8125rem;
+  text-align: center;
+  color: var(--rad-text-muted);
+}
+main:lang(sv):has(> .journeys)::after {
+  content: '🚧 Sidan visas bäst i 800×600 med 256 färger 🚧';
+}
