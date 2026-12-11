@@ -1,0 +1,48 @@
+# Checks the journey, typechecks, and runs the tests: the design system's mapping against its
+# schemas, and J-100 end to end through the web renderer and the engine on Postgres.
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: atlas
+          POSTGRES_DB: journey_demo
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U atlas" --health-interval 2s --health-timeout 5s --health-retries 15
+    env:
+      DATABASE_URL: postgres://atlas@localhost:5432/journey_demo
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+      - name: Validate the journey
+        run: npm run validate
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Test
+        run: npm test
