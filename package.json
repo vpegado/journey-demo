@@ -18,8 +18,8 @@
     "record": "npm run build && node scripts/record-gif.ts"
   },
   "dependencies": {
-    "@journey-atlas/engine": "https://github.com/vpegado/journey-atlas/releases/download/v0.3.0/journey-atlas-engine-node-0.3.0.tgz",
-    "@journey-atlas/web-renderer": "https://github.com/vpegado/journey-atlas/releases/download/v0.3.0/journey-atlas-web-renderer-0.3.0.tgz"
+    "@journey-atlas/engine": "https://github.com/vpegado/journey-atlas/releases/download/v0.4.0/journey-atlas-engine-node-0.4.0.tgz",
+    "@journey-atlas/web-renderer": "https://github.com/vpegado/journey-atlas/releases/download/v0.4.0/journey-atlas-web-renderer-0.4.0.tgz"
   },
   "devDependencies": {
     "@types/node": "^24.19.4",
