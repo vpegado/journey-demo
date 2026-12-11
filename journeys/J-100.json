@@ -22,6 +22,22 @@
     "contact": { "description": "phone, street, postcode, city, country" }
   },
 
+  "examples": {
+    "filled-in": {
+      "account": { "name": "Dana Kowalski", "email": "dana@example.com" },
+      "contact": { "phone": "+46 70 123 45 67", "street": "Storgatan 1", "postcode": "111 22", "city": "Stockholm", "country": "Sweden" }
+    },
+    "created": {
+      "account": { "name": "Dana Kowalski", "email": "dana@example.com", "id": "RAD-482913", "createdAt": "2026-12-11T09:30:00.000Z" },
+      "contact": { "phone": "+46 70 123 45 67", "street": "Storgatan 1", "postcode": "111 22", "city": "Stockholm", "country": "Sweden" }
+    },
+    "creation-fails": {
+      "account": { "name": "Dana Kowalski", "email": "dana@fail.example" },
+      "contact": { "phone": "+46 70 123 45 67", "street": "Storgatan 1", "postcode": "111 22", "city": "Stockholm", "country": "Sweden" }
+    },
+    "empty": {}
+  },
+
   "stages": [
     { "id": "sign-up", "states": ["account-details", "contact-details"] },
     { "id": "confirm", "states": ["review", "create-failed"] },
