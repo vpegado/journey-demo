@@ -3,6 +3,7 @@
 //   PORT (default 4100)          the web front end
 //   ENGINE_PORT (default 4110)   the engine's JSON API, which the renderer calls
 //   DATABASE_URL                 Postgres; default the one scripts/postgres.sh starts
+//   INSPECTOR (default true)     false turns off the journey inspector at /inspector/
 import { createServer } from 'node:http';
 import type { Server } from 'node:http';
 import { existsSync, mkdirSync } from 'node:fs';
@@ -43,10 +44,11 @@ export interface Demo {
 }
 
 /** Starts the engine and the renderer. Port 0 picks a free port, for tests. */
-export async function start(opts: { port: number; enginePort: number; databaseUrl: string; analytics?: string; quiet?: boolean }): Promise<Demo> {
+export async function start(opts: { port: number; enginePort: number; databaseUrl: string; analytics?: string; inspector?: boolean; quiet?: boolean }): Promise<Demo> {
   const atlas = await createEngine({
     ...DEFINITIONS,
     databaseUrl: opts.databaseUrl,
+    inspector: opts.inspector ?? false,
     ...(opts.analytics ? { analytics: ndjsonSink(opts.analytics) } : {}),
   });
   const api = createServer((req, res) => void atlas.handler(req, res));
@@ -54,7 +56,7 @@ export async function start(opts: { port: number; enginePort: number; databaseUr
   const engineUrl = `http://localhost:${(api.address() as { port: number }).port}`;
 
   const web = createServer(
-    createRenderer({ engine: engineUrl, designSystem: DESIGN_SYSTEM, ...(opts.quiet ? { log: () => {} } : {}) }),
+    createRenderer({ engine: engineUrl, designSystem: DESIGN_SYSTEM, inspector: opts.inspector ?? false, ...(opts.quiet ? { log: () => {} } : {}) }),
   );
   await new Promise<void>((resolve) => web.listen(opts.port, 'localhost', resolve));
 
@@ -92,10 +94,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     port: Number(process.env.PORT ?? 4100),
     enginePort: Number(process.env.ENGINE_PORT ?? 4110),
     databaseUrl: process.env.DATABASE_URL ?? 'postgres://atlas@localhost:5433/journey_demo',
+    inspector: process.env.INSPECTOR !== 'false',
     analytics: (mkdirSync(here('../data'), { recursive: true }), here('../data/analytics.ndjson')),
   });
   const port = (demo.web.address() as { port: number }).port;
   console.log(`Account signup on http://localhost:${port}  (engine API on :${(demo.api.address() as { port: number }).port})`);
+  if (process.env.INSPECTOR !== 'false') console.log(`Journey inspector on http://localhost:${port}/inspector/journeys/J-100`);
   for (const signal of ['SIGINT', 'SIGTERM'] as const) {
     process.on(signal, () => void demo.stop().then(() => process.exit(0)));
   }

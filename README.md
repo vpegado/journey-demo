@@ -2,7 +2,7 @@
 
 [![Test](https://github.com/vpegado/journey-demo/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/vpegado/journey-demo/actions/workflows/test.yml?query=branch%3Amain)
 
-An account signup journey with contact details, running on the [Journey Atlas](https://github.com/vpegado/journey-atlas) **Node engine** and **web renderer**, installed from the packages on the [v0.4.0 release](https://github.com/vpegado/journey-atlas/releases/tag/v0.4.0). The front end uses **Rad 98**, a 90s retro design system made for this demo: bevelled windows on a teal desktop, setup-wizard steps with a block progress meter, message boxes with pixel-art icons, and a taskbar with a clock.
+An account signup journey with contact details, running on the [Journey Atlas](https://github.com/vpegado/journey-atlas) **Node engine** and **web renderer**, installed from the packages on the [v0.7.0 release](https://github.com/vpegado/journey-atlas/releases/tag/v0.7.0). The front end uses **Rad 98**, a 90s retro design system made for this demo: bevelled windows on a teal desktop, setup-wizard steps with a block progress meter, message boxes with pixel-art icons, and a taskbar with a clock.
 
 ![Clicking through the signup: account details, an empty-field check, contact details, the review, and the welcome window](docs/signup.gif)
 
@@ -56,14 +56,16 @@ Open http://localhost:4100 and click Start. English and Swedish follow the brows
 
 To try the error path, sign up with an email at `fail.example`: the stand-in accounts service refuses it, and the journey shows an error with Retry.
 
+The [journey inspector](https://github.com/vpegado/journey-atlas/blob/main/web-renderer/README.md#journey-inspector) is at http://localhost:4100/inspector/journeys/J-100: the flow chart, and every step drawn in Rad 98 on one of J-100's [example contexts](journeys/J-100.md#examples), in either language, without starting a signup. It shows how the journey works inside, so the demo serves it only on localhost; `INSPECTOR=false` turns it off.
+
 | Command | Does |
 | --- | --- |
 | `npm run validate` | Checks the journey against the schemas, copy and handlers, without a database |
 | `npm run typecheck` | `tsc`, strict |
-| `npm test` | The design system's mapping against its schemas, and the journey end to end through the renderer and the engine (needs `npm run db`) |
+| `npm test` | The design system's mapping against its schemas, the examples, the journey end to end through the renderer and the engine, and the inspector (needs `npm run db`) |
 | `npm run record` | Records the click-through in [`docs/signup.gif`](docs/signup.gif) again (needs `npm run db`, ffmpeg, and Chromium on the `PATH` or in `CHROMIUM`) |
 
-`PORT` (4100), `ENGINE_PORT` (4110) and `DATABASE_URL` change the defaults.
+`PORT` (4100), `ENGINE_PORT` (4110), `DATABASE_URL` and `INSPECTOR` (`true`) change the defaults.
 
 ## How it fits together
 
