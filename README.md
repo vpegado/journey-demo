@@ -2,7 +2,7 @@
 
 [![Test](https://github.com/vpegado/journey-demo/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/vpegado/journey-demo/actions/workflows/test.yml?query=branch%3Amain)
 
-An account signup journey with contact details, running on the [Journey Atlas](https://github.com/vpegado/journey-atlas) **Node engine** and **web renderer**, installed from the packages on the [v0.7.0 release](https://github.com/vpegado/journey-atlas/releases/tag/v0.7.0). The front end uses **Rad 98**, a 90s retro design system made for this demo: bevelled windows on a teal desktop, setup-wizard steps with a block progress meter, message boxes with pixel-art icons, and a taskbar with a clock.
+An account signup journey with contact details, running on the [Journey Atlas](https://github.com/vpegado/journey-atlas) **Node engine** and **web renderer**, installed from the packages on the [v0.8.0 release](https://github.com/vpegado/journey-atlas/releases/tag/v0.8.0). The front end uses **Rad 98**, a 90s retro design system made for this demo: bevelled windows on a teal desktop, setup-wizard steps with a block progress meter, message boxes with pixel-art icons, and a taskbar with a clock.
 
 ![Clicking through the signup: account details, an empty-field check, contact details, the review, and the welcome window](docs/signup.gif)
 
