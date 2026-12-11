@@ -6,6 +6,42 @@ An account signup journey with contact details, running on the [Journey Atlas](h
 
 ![Clicking through the signup: account details, an empty-field check, contact details, the review, and the welcome window](docs/signup.gif)
 
+### The journey
+
+[J-100](journeys/J-100.json) as the engine runs it: each box is a state, each arrow an event. Rounded boxes are final states, with their outcome.
+
+```mermaid
+flowchart TD
+    start((Start)) --> account
+    account["account-details<br/>Step 1: name, email"]
+    contact["contact-details<br/>Step 2: phone, address"]
+    review["review<br/>Step 3: check and create"]
+    failed["create-failed<br/>Error with Retry"]
+    welcome(["welcome<br/>outcome: success"])
+    cancelled(["cancelled<br/>outcome: abandoned"])
+    abandoned(["abandoned<br/>outcome: abandoned"])
+    anystep{{"any step"}}
+
+    account -- "next, if accountIsValid" --> contact
+    account -- cancel --> cancelled
+    contact -- "next, if contactIsValid" --> review
+    contact -- back --> account
+    contact -- cancel --> cancelled
+    review -- "create: accounts.create" --> welcome
+    review -- "create: accounts.create fails" --> failed
+    review -- "back, edit-contact" --> contact
+    review -- edit-account --> account
+    failed -- retry --> review
+    anystep -. "7 days without an event" .-> abandoned
+
+    classDef final fill:#c0c0c0,stroke:#000
+    classDef good fill:#00a800,color:#fff,stroke:#000
+    class welcome good
+    class cancelled,abandoned final
+```
+
+Back and Cancel have `"checkRequired": false`, so they work with the step's required fields left empty. Notes on the guards and the stand-in accounts service are in [`J-100.md`](journeys/J-100.md).
+
 ## Running it
 
 Needs Node 24 and [mise](https://mise.jdx.dev/), which installs Postgres 18 for the demo's own database.
