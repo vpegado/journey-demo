@@ -56,7 +56,7 @@ Open http://localhost:4100 and click Start. English and Swedish follow the brows
 
 To try the error path, sign up with an email at `fail.example`: the stand-in accounts service refuses it, and the journey shows an error with Retry.
 
-The [journey inspector](https://github.com/vpegado/journey-atlas/blob/main/web-renderer/README.md#journey-inspector) is at http://localhost:4100/inspector/journeys/J-100: the flow chart, and every step drawn in Rad 98 on one of J-100's [example contexts](journeys/J-100.md#examples), in either language, without starting a signup. It shows how the journey works inside, so the demo serves it only on localhost; `INSPECTOR=false` turns it off.
+The [journey inspector](https://github.com/vpegado/journey-atlas/blob/main/web-renderer/README.md#journey-inspector) is at http://localhost:4100/inspector/journeys/J-100: the flow chart, and every step drawn in Rad 98 on one of J-100's [example contexts](journeys/J-100.md#examples), in either language, without starting a signup. It shows how the journey works inside, such as its guards and side effects; `INSPECTOR=false` turns it off.
 
 | Command | Does |
 | --- | --- |
@@ -65,7 +65,17 @@ The [journey inspector](https://github.com/vpegado/journey-atlas/blob/main/web-r
 | `npm test` | The design system's mapping against its schemas, the examples, the journey end to end through the renderer and the engine, and the inspector (needs `npm run db`) |
 | `npm run record` | Records the click-through in [`docs/signup.gif`](docs/signup.gif) again (needs `npm run db`, ffmpeg, and Chromium on the `PATH` or in `CHROMIUM`) |
 
-`PORT` (4100), `ENGINE_PORT` (4110), `DATABASE_URL` and `INSPECTOR` (`true`) change the defaults.
+`PORT` (4100), `HOST` (`localhost`), `ENGINE_PORT` (4110), `DATABASE_URL` and `INSPECTOR` (`true`) change the defaults.
+
+### From other devices
+
+By default only this machine can open the demo. To open it from a phone or another computer on your network:
+
+```sh
+HOST=0.0.0.0 npm start
+```
+
+`npm start` then prints the address to use, such as `http://192.168.1.54:4100`. The device needs to be on the same network, and a firewall on this machine must let it in on that port: pick an open one with `PORT`, or open it, such as `sudo ufw allow from 192.168.1.0/24 to any port 4100 proto tcp`. Only the web front end listens on the network; the engine's API stays on this machine. Anyone on the network can then sign up and, unless `INSPECTOR=false`, open the inspector.
 
 ## How it fits together
 
