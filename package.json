@@ -14,7 +14,8 @@
     "start": "npm run build && node src/main.ts",
     "validate": "node src/main.ts --validate",
     "typecheck": "tsc -p .",
-    "test": "npm run build && node --test --test-concurrency=1"
+    "test": "npm run build && node --test --test-concurrency=1",
+    "record": "npm run build && node scripts/record-gif.ts"
   },
   "dependencies": {
     "@journey-atlas/engine": "https://github.com/vpegado/journey-atlas/releases/download/v0.3.0/journey-atlas-engine-node-0.3.0.tgz",
@@ -24,6 +25,7 @@
     "@types/node": "^24.19.4",
     "esbuild": "^0.28.2",
     "lit": "^3.3.3",
+    "playwright-core": "^1.66.0",
     "typescript": "^7.0.2"
   }
 }

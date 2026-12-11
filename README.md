@@ -25,6 +25,7 @@ To try the error path, sign up with an email at `fail.example`: the stand-in acc
 | `npm run validate` | Checks the journey against the schemas, copy and handlers, without a database |
 | `npm run typecheck` | `tsc`, strict |
 | `npm test` | The design system's mapping against its schemas, and the journey end to end through the renderer and the engine (needs `npm run db`) |
+| `npm run record` | Records the click-through in [`docs/signup.gif`](docs/signup.gif) again (needs `npm run db`, ffmpeg, and Chromium on the `PATH` or in `CHROMIUM`) |
 
 `PORT` (4100), `ENGINE_PORT` (4110) and `DATABASE_URL` change the defaults.
 
