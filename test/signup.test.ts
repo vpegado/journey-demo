@@ -31,7 +31,9 @@ async function begin(lang = 'en') {
     step,
     state: () => /data-state="([^"]*)"/.exec(step.html)?.[1],
     async send(event: string, values: Record<string, string> = {}) {
-      const res = await fetch(`${url}/events/${event}`, {
+      const href = actionsOf(step.html)[event];
+      assert.ok(href, `the step offers ${event}`);
+      const res = await fetch(new URL(href, base), {
         method: 'POST',
         headers: { 'HX-Request': 'true', 'Content-Type': 'application/json', 'If-Match': step.etag, 'Accept-Language': lang },
         body: JSON.stringify(values),
@@ -45,6 +47,9 @@ async function begin(lang = 'en') {
 }
 
 const etagOf = (html: string) => /data-etag="([^"]*)"/.exec(html)![1]!.replaceAll('&quot;', '"');
+
+/** The URL of each action the step offers, where the renderer's journey.js posts it. */
+const actionsOf = (html: string): Record<string, string> => JSON.parse(/data-actions="([^"]*)"/.exec(html)![1]!.replaceAll('&quot;', '"'));
 
 const ACCOUNT = { 'account.name': 'Dana Scully', 'account.email': 'dana@example.com' };
 const CONTACT = {
