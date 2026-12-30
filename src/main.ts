@@ -1,4 +1,4 @@
-// The demo: the Journey Atlas Node engine with J-100 and its handlers, and the web renderer with
+// The demo: the Journey Atlas Node engine with the journeys and their handlers, and the web renderer with
 // the Rad 98 design system in front of it, in one process.
 //   PORT (default 4100)          the web front end
 //   HOST (default localhost)     where the web front end listens; 0.0.0.0 opens it to the network
@@ -85,7 +85,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     process.exit(1);
   }
   if (process.argv.includes('--validate')) {
-    console.log(`${journeys.size} journey valid: ${[...journeys.keys()].join(', ')}`);
+    console.log(`${journeys.size} ${journeys.size === 1 ? 'journey' : 'journeys'} valid: ${[...journeys.keys()].join(', ')}`);
     process.exit(0);
   }
   if (!existsSync(DESIGN_SYSTEM.assets!['rad.js']!)) {
@@ -101,8 +101,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     analytics: (mkdirSync(here('../data'), { recursive: true }), here('../data/analytics.ndjson')),
   });
   const port = (demo.web.address() as { port: number }).port;
-  console.log(`Account signup on http://localhost:${port}  (engine API on :${(demo.api.address() as { port: number }).port}, this machine only)`);
-  if (process.env.INSPECTOR !== 'false') console.log(`Journey inspector on http://localhost:${port}/inspector/journeys/J-100`);
+  console.log(`Account signup and login on http://localhost:${port}  (engine API on :${(demo.api.address() as { port: number }).port}, this machine only)`);
+  if (process.env.INSPECTOR !== 'false') console.log(`Journey inspector on http://localhost:${port}/inspector/`);
   if (process.env.HOST === '0.0.0.0' || process.env.HOST === '::') {
     const lan = Object.values(networkInterfaces()).flat().filter((a) => a && a.family === 'IPv4' && !a.internal);
     for (const a of lan) console.log(`On the network: http://${a!.address}:${port}`);

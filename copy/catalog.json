@@ -51,5 +51,44 @@
   "j100.cancelled.message": {
     "en": "No account was created. Come back any time.",
     "sv": "Inget konto skapades. Välkommen tillbaka när du vill."
-  }
+  },
+
+  "j101.email.title": { "en": "Log in", "sv": "Logga in" },
+  "j101.email.description": {
+    "en": "No password needed: we email you a code to log in with.",
+    "sv": "Du behöver inget lösenord: vi mejlar en kod som du loggar in med."
+  },
+  "j101.email.email": { "en": "Email address", "sv": "E-postadress" },
+  "j101.email.submit": { "en": "Send code", "sv": "Skicka kod" },
+  "j101.send-new": { "en": "Send a new code", "sv": "Skicka en ny kod" },
+  "j101.send-failed.title": { "en": "Code not sent", "sv": "Koden skickades inte" },
+  "j101.send-failed.message": {
+    "en": "We could not send a code to {email}. Check the address, or wait a few minutes and try again.",
+    "sv": "Vi kunde inte skicka någon kod till {email}. Kontrollera adressen, eller vänta några minuter och försök igen."
+  },
+  "j101.code.title": { "en": "Enter your code", "sv": "Ange din kod" },
+  "j101.code.description": {
+    "en": "{sends, plural, one {We sent a code to {email}. It works for 10 minutes.} other {We sent a new code to {email}. It works for 10 minutes, and earlier codes no longer work.}}",
+    "sv": "{sends, plural, one {Vi har skickat en kod till {email}. Den gäller i 10 minuter.} other {Vi har skickat en ny kod till {email}. Den gäller i 10 minuter, och tidigare koder gäller inte längre.}}"
+  },
+  "j101.code.code": { "en": "Code", "sv": "Kod" },
+  "j101.code.code-hint": { "en": "Six digits, from the email.", "sv": "Sex siffror, från mejlet." },
+  "j101.code.no-email": { "en": "No email? Check your spam folder first.", "sv": "Inget mejl? Titta i skräpposten först." },
+  "j101.code.submit": { "en": "Log in", "sv": "Logga in" },
+  "j101.wrong.message": {
+    "en": "That code is not right. You have {left, plural, one {# attempt} other {# attempts}} left.",
+    "sv": "Koden stämmer inte. Du har {left, plural, one {# försök} other {# försök}} kvar."
+  },
+  "j101.new-code.title": { "en": "You need a new code", "sv": "Du behöver en ny kod" },
+  "j101.new-code.message": {
+    "en": "{result, select, locked {That was one wrong code too many, so it no longer works.} other {That code has expired.}} We can send you a new one.",
+    "sv": "{result, select, locked {Det blev fel för många gånger, så koden gäller inte längre.} other {Koden har gått ut.}} Vi kan skicka en ny."
+  },
+  "j101.logged-in.title": { "en": "You are logged in", "sv": "Du är inloggad" },
+  "j101.logged-in.message": {
+    "en": "Welcome back! You are logged in as {email}, member number {member}.",
+    "sv": "Välkommen tillbaka! Du är inloggad som {email}, med medlemsnummer {member}."
+  },
+  "j101.cancelled.title": { "en": "Login cancelled", "sv": "Inloggningen avbröts" },
+  "j101.cancelled.message": { "en": "You are not logged in. Come back any time.", "sv": "Du är inte inloggad. Välkommen tillbaka när du vill." }
 }

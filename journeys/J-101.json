@@ -1,0 +1,227 @@
+{
+  "id": "J-101",
+  "name": "Login with email code",
+  "path": "log-in",
+  "version": 1,
+  "tier": "core",
+  "lifecycle": "operate",
+  "persona": "member",
+  "goal": "Log in with a code sent by email, without a password",
+  "channels": ["web"],
+  "locales": ["en", "sv"],
+  "health": {
+    "effectiveness": { "metric": "success_rate", "green": 0.85, "amber": 0.7 },
+    "efficiency": { "metric": "median_minutes_to_final", "green": 2, "amber": 5 },
+    "satisfaction": { "metric": "task_csat", "green": 4.2, "amber": 3.8 },
+    "coverage": { "metric": "transitions_tested", "green": 1.0, "amber": 0.8 },
+    "inclusion": { "metric": "max_completion_gap_between_groups", "green": 0.05, "amber": 0.1 }
+  },
+  "context": {
+    "login": {
+      "description": "email; challenge, sentTo and sends once a code is sent; code as typed; result and attemptsLeft once it is checked; member once logged in. Never the code that was sent"
+    }
+  },
+  "examples": {
+    "code-sent": { "login": { "email": "dana@example.com", "sentTo": "dana@example.com", "sends": 1, "challenge": "example", "code": "", "result": "sent" } },
+    "code-resent": { "login": { "email": "dana@example.com", "sentTo": "dana@example.com", "sends": 2, "challenge": "example", "code": "", "result": "sent" } },
+    "wrong-code": {
+      "login": {
+        "email": "dana@example.com",
+        "sentTo": "dana@example.com",
+        "sends": 1,
+        "challenge": "example",
+        "code": "123456",
+        "result": "wrong",
+        "attemptsLeft": 4
+      }
+    },
+    "locked": { "login": { "email": "dana@example.com", "sentTo": "dana@example.com", "sends": 1, "challenge": "example", "code": "", "result": "locked" } },
+    "expired": { "login": { "email": "dana@example.com", "sentTo": "dana@example.com", "sends": 1, "challenge": "example", "code": "", "result": "expired" } },
+    "logged-in": {
+      "login": {
+        "email": "dana@example.com",
+        "sentTo": "dana@example.com",
+        "sends": 1,
+        "challenge": "example",
+        "code": "",
+        "result": "verified",
+        "member": "RAD-482913"
+      }
+    },
+    "empty": {}
+  },
+  "stages": [
+    { "id": "email", "states": ["email", "send-failed"] },
+    { "id": "code", "states": ["code", "wrong-code", "new-code-needed"] },
+    { "id": "done", "states": ["logged-in", "cancelled", "abandoned"] }
+  ],
+  "machine": {
+    "initial": "email",
+    "anyState": { "timeout": { "after": "PT30M", "target": "abandoned" } },
+    "guards": {
+      "loginEmailIsValid": "The email address looks like a@b.c",
+      "codeIsSixDigits": "The code is six digits, ignoring spaces",
+      "codeWasRight": "The login service accepted the code",
+      "codeWasWrong": "The code was wrong, and there are attempts left"
+    },
+    "states": {
+      "email": {
+        "view": {
+          "component": "Form@1",
+          "props": {
+            "title": { "key": "j101.email.title" },
+            "description": { "key": "j101.email.description" },
+            "step": 1,
+            "steps": 2,
+            "submit": { "component": "Button", "props": { "label": { "key": "j101.email.submit" }, "action": "next", "variant": "primary" } },
+            "cancel": { "component": "Button", "props": { "label": { "key": "common.cancel" }, "action": "cancel" } }
+          },
+          "children": [
+            {
+              "component": "TextField@1",
+              "props": { "bind": "login.email", "label": { "key": "j101.email.email" }, "required": true, "inputType": "email", "autocomplete": "email" }
+            }
+          ]
+        },
+        "on": {
+          "next": { "target": "code", "guard": "loginEmailIsValid", "invoke": "login.send-code", "onError": "send-failed" },
+          "cancel": { "target": "cancelled", "checkRequired": false }
+        }
+      },
+      "send-failed": {
+        "view": {
+          "component": "Notice@1",
+          "props": {
+            "tone": "critical",
+            "title": { "key": "j101.send-failed.title" },
+            "message": { "key": "j101.send-failed.message", "args": { "email": "login.email" } },
+            "action": { "component": "Button", "props": { "label": { "key": "common.retry" }, "action": "retry", "variant": "primary" } }
+          }
+        },
+        "on": { "retry": "email" }
+      },
+      "code": {
+        "view": {
+          "component": "Form@1",
+          "props": {
+            "title": { "key": "j101.code.title" },
+            "description": { "key": "j101.code.description", "args": { "email": "login.email", "sends": "login.sends" } },
+            "step": 2,
+            "steps": 2,
+            "submit": { "component": "Button", "props": { "label": { "key": "j101.code.submit" }, "action": "check", "variant": "primary" } },
+            "back": { "component": "Button", "props": { "label": { "key": "common.back" }, "action": "back" } },
+            "cancel": { "component": "Button", "props": { "label": { "key": "common.cancel" }, "action": "cancel" } }
+          },
+          "children": [
+            {
+              "component": "TextField@1",
+              "props": {
+                "bind": "login.code",
+                "label": { "key": "j101.code.code" },
+                "hint": { "key": "j101.code.code-hint" },
+                "required": true,
+                "inputType": "code",
+                "autocomplete": "one-time-code",
+                "size": "short"
+              }
+            },
+            {
+              "component": "Notice@1",
+              "props": {
+                "tone": "info",
+                "message": { "key": "j101.code.no-email" },
+                "action": { "component": "Button", "props": { "label": { "key": "j101.send-new" }, "action": "resend" } }
+              }
+            }
+          ]
+        },
+        "on": {
+          "check": { "target": "code-checked", "guard": "codeIsSixDigits", "invoke": "login.check-code" },
+          "resend": { "target": "code", "invoke": "login.send-code", "onError": "send-failed", "checkRequired": false },
+          "back": { "target": "email", "checkRequired": false },
+          "cancel": { "target": "cancelled", "checkRequired": false }
+        }
+      },
+      "code-checked": { "always": [{ "target": "logged-in", "guard": "codeWasRight" }, { "target": "wrong-code", "guard": "codeWasWrong" }, "new-code-needed"] },
+      "wrong-code": {
+        "view": {
+          "component": "Form@1",
+          "props": {
+            "title": { "key": "j101.code.title" },
+            "description": { "key": "j101.code.description", "args": { "email": "login.email", "sends": "login.sends" } },
+            "step": 2,
+            "steps": 2,
+            "submit": { "component": "Button", "props": { "label": { "key": "j101.code.submit" }, "action": "check", "variant": "primary" } },
+            "back": { "component": "Button", "props": { "label": { "key": "common.back" }, "action": "back" } },
+            "cancel": { "component": "Button", "props": { "label": { "key": "common.cancel" }, "action": "cancel" } }
+          },
+          "children": [
+            {
+              "component": "Notice@1",
+              "props": { "tone": "critical", "message": { "key": "j101.wrong.message", "args": { "left": "login.attemptsLeft" } } }
+            },
+            {
+              "component": "TextField@1",
+              "props": {
+                "bind": "login.code",
+                "label": { "key": "j101.code.code" },
+                "hint": { "key": "j101.code.code-hint" },
+                "required": true,
+                "inputType": "code",
+                "autocomplete": "one-time-code",
+                "size": "short"
+              }
+            },
+            {
+              "component": "Notice@1",
+              "props": {
+                "tone": "info",
+                "message": { "key": "j101.code.no-email" },
+                "action": { "component": "Button", "props": { "label": { "key": "j101.send-new" }, "action": "resend" } }
+              }
+            }
+          ]
+        },
+        "on": {
+          "check": { "target": "code-checked", "guard": "codeIsSixDigits", "invoke": "login.check-code" },
+          "resend": { "target": "code", "invoke": "login.send-code", "onError": "send-failed", "checkRequired": false },
+          "back": { "target": "email", "checkRequired": false },
+          "cancel": { "target": "cancelled", "checkRequired": false }
+        }
+      },
+      "new-code-needed": {
+        "view": {
+          "component": "Notice@1",
+          "props": {
+            "tone": "warning",
+            "title": { "key": "j101.new-code.title" },
+            "message": { "key": "j101.new-code.message", "args": { "result": "login.result" } },
+            "action": { "component": "Button", "props": { "label": { "key": "j101.send-new" }, "action": "resend", "variant": "primary" } }
+          }
+        },
+        "on": { "resend": { "target": "code", "invoke": "login.send-code", "onError": "send-failed" } }
+      },
+      "logged-in": {
+        "type": "final",
+        "outcome": "success",
+        "view": {
+          "component": "Confirmation@1",
+          "props": {
+            "title": { "key": "j101.logged-in.title" },
+            "message": { "key": "j101.logged-in.message", "args": { "email": "login.email", "member": "login.member" } }
+          }
+        }
+      },
+      "cancelled": {
+        "type": "final",
+        "outcome": "abandoned",
+        "view": {
+          "component": "Notice@1",
+          "props": { "tone": "info", "title": { "key": "j101.cancelled.title" }, "message": { "key": "j101.cancelled.message" } }
+        }
+      },
+      "abandoned": { "type": "final", "outcome": "abandoned" }
+    }
+  },
+  "history": [{ "version": 1, "date": "2026-12-28", "author": "demo", "reason": "First version: email, then a six-digit code" }]
+}

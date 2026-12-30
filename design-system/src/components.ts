@@ -1,5 +1,5 @@
 // The Rad 98 elements, one per component schema in ../schemas.
-import { css, html, LitElement } from 'lit';
+import { css, html, LitElement, nothing } from 'lit';
 import type { TemplateResult } from 'lit';
 import { ART, baseStyles, bevels, pixelArt, RadField, RadStep, RadWizardStep, windowStyles, wizardStyles } from './base.ts';
 import type { ActionDetail, Tone } from './base.ts';
@@ -156,7 +156,7 @@ export class RadTextField extends RadField {
     `,
   ];
 
-  declare inputType: 'text' | 'email' | 'tel';
+  declare inputType: 'text' | 'email' | 'tel' | 'code';
   declare autocomplete: string;
   declare size: 'short' | 'long';
 
@@ -179,10 +179,11 @@ export class RadTextField extends RadField {
         id=${id}
         class="sunken"
         part="input"
-        type=${this.inputType}
+        type=${this.inputType === 'code' ? 'text' : this.inputType}
+        inputmode=${this.inputType === 'code' ? 'numeric' : nothing}
         .value=${this.current}
         ?required=${this.required}
-        pattern=${this.inputType === 'tel' ? '\\+?[0-9 \\(\\)\\.\\-]{7,20}' : '.*'}
+        pattern=${PATTERN[this.inputType] ?? '.*'}
         autocomplete=${this.autocomplete || 'off'}
         aria-invalid=${this.message ? 'true' : 'false'}
         aria-describedby=${described}
@@ -192,6 +193,9 @@ export class RadTextField extends RadField {
     `;
   }
 }
+
+/** What each kind of text box accepts, checked in the browser before the form is sent. */
+const PATTERN: Partial<Record<string, string>> = { tel: '\\+?[0-9 \\(\\)\\.\\-]{7,20}', code: '\\s*([0-9]\\s*){6}' };
 
 const isField = (el: Element): el is RadField => el instanceof RadField;
 
@@ -211,6 +215,9 @@ export class RadForm extends RadWizardStep {
     css`
       .fields {
         max-width: 26rem;
+      }
+      .fields ::slotted(rad-notice) {
+        margin-bottom: 0.875rem;
       }
     `,
   ];
@@ -424,6 +431,10 @@ export class RadNotice extends RadStep {
       .inline:focus-visible {
         outline: 1px dotted var(--rad-text, #000);
         outline-offset: 2px;
+      }
+      .inline ::slotted([slot='action']) {
+        flex: none;
+        margin-inline-start: auto;
       }
       .inline svg {
         width: 22px;

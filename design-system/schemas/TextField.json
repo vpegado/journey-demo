@@ -1,6 +1,6 @@
 {
   "component": "TextField",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A sunken single-line text box, such as a name, an email address or a phone number.",
   "input": {
     "type": "string"
@@ -25,12 +25,14 @@
       "enum": [
         "text",
         "email",
-        "tel"
-      ]
+        "tel",
+        "code"
+      ],
+      "description": "code is a six-digit one-time code, with a number pad on phones."
     },
     "autocomplete": {
       "type": "string",
-      "description": "The HTML autocomplete token, such as name, email, tel or postal-code."
+      "description": "The HTML autocomplete token, such as name, email, tel, postal-code or one-time-code."
     },
     "size": {
       "type": "string",

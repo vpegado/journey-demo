@@ -1,5 +1,5 @@
 # Checks the journey, typechecks, and runs the tests: the design system's mapping against its
-# schemas, and J-100 end to end through the web renderer and the engine on Postgres.
+# schemas, and J-100 and J-101 end to end through the web renderer and the engine on Postgres.
 name: Test
 
 on:
